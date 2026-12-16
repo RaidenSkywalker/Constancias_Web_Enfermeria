@@ -1,0 +1,9 @@
+streamlit>=1.40,<2
+pandas>=2.0
+openpyxl>=3.1
+xlrd>=2.0.1
+weasyprint>=62
+pillow>=10
+numpy
+segno>=1.6
+tzdata

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Constancia - UAS</title>
+    <style>
+        @page {
+            size: letter landscape;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 11in;
+            height: 8.5in;
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            color: #1e293b;
+        }
+
+        .cert-container {
+            position: relative;
+            width: 11in;
+            height: 8.5in;
+            background-image: url('fondo_constancia.jpg');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .text-overlay {
+            position: absolute;
+            width: 69%;
+            left: 15%;
+            text-align: center;
+        }
+
+        /* Título opcional (solo aparece si activas "Escribir título" en Opciones avanzadas) */
+        .titulo-text {
+            top: 36%;
+            font-size: 56px;
+            color: #0b2545;
+        }
+
+        .participante-name {
+            top: 47%;
+            font-weight: bold;
+            color: #0b2545;
+        }
+
+        .description-text {
+            top: 51%;
+            width: 65%;
+            left: 15%;
+            font-size: 15px;
+            line-height: 1.35;
+            color: #334155;
+        }
+
+        .fecha-text {
+            top: 67.5%;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .qr-folio-block {
+            position: absolute;
+            top: 38%;
+            right: 13%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-image {
+            width: 60px;
+            height: 60px;
+        }
+
+        .folio-code {
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: #0b2545;
+            margin-top: 2px;
+        }
+
+        /* Firmas opcionales (solo aparecen si activas "Agregar las firmas") */
+        .firma {
+            position: absolute;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cert-container">
+        <!-- Título opcional -->
+        <div class="text-overlay titulo-text">{{TITULO_DOCUMENTO}}</div>
+
+        <!-- Nombre (la letra se achica sola si el nombre es muy largo) -->
+        <div class="text-overlay participante-name" style="font-size: {{TAM_NOMBRE}}px;">
+            {{Nombre_Completo}}
+        </div>
+
+        <!-- Descripción -->
+        <div class="text-overlay description-text">
+            {{TEXTO_DESCRIPCION}}
+        </div>
+
+        <!-- Fecha -->
+        <div class="text-overlay fecha-text">
+            {{FECHA_EMISION}}
+        </div>
+
+        <!-- QR (se genera sin internet) y folio -->
+        <div class="qr-folio-block">
+            {{QR_IMG}}
+            <span class="folio-code">{{Folio_Constancia}}</span>
+        </div>
+
+        <!-- Firmas opcionales -->
+        {{FIRMAS}}
+    </div>
+
+</body>
+</html>
