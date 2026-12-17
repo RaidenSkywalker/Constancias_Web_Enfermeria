@@ -31,9 +31,12 @@ ARCHIVO_FONDO_PREFERIDO = "fondo_constancia.jpg"
 ARCHIVO_FIRMA_IZQ = "Dr_Jesus_Garay.jpeg"
 ARCHIVO_FIRMA_DER = "Dr_Joel_Tirado.jpeg"
 
+# Se agrego una nueva configuracion
 CONFIG_DOCUMENTOS = {
     "Constancias": {"prefijo_salida": "Constancias", "titulo": "CONSTANCIA"},
     "Reconocimiento": {"prefijo_salida": "Reconocimiento", "titulo": "RECONOCIMIENTO"},
+    # Se agrego "Reconocimiento Ponecia"
+    "Reconocimiento de Ponencia": {"prefijo_salida": "ReconocimientoPonencia", "titulo": "RECONOCIMIENTO DE PONENCIA"},
 }
 CATEGORIAS_DOCUMENTO = list(CONFIG_DOCUMENTOS.keys())
 
